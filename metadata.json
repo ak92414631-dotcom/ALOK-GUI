@@ -1,0 +1,6 @@
+{
+  "name": "SIRI — AI Desktop Companion",
+  "description": "A futuristic, Skydive-inspired AI desktop companion prototype featuring an animated organic orb, floating glass application cards, live simulated automation visualization, and compact floating HUD mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

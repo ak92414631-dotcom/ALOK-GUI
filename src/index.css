@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #000000;
+    color: #f4f7fb;
+    overflow-x: hidden;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft cloud entity breathing & organic lobe motion (compositor-only) */
+@keyframes cloud-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) scale(0.985);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.022);
+  }
+}
+
+@keyframes cloud-listen {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes cloud-think {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1.5deg) scale(1.03);
+  }
+}
+
+@keyframes cloud-active {
+  0%,
+  100% {
+    transform: scale(1.01);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cloud-morph-a {
+  0%,
+  100% {
+    transform: scale(1, 0.98) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03, 1.02) rotate(4deg);
+  }
+}
+
+@keyframes cloud-morph-b {
+  0%,
+  100% {
+    transform: scale(0.99, 1.01) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.02, 0.985) rotate(-3.5deg);
+  }
+}
+
+@keyframes cloud-swirl-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloud-pulse-out {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* Spatial floating window gentle drift */
+@keyframes spatial-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  33% {
+    transform: translate3d(3px, -7px, 0);
+  }
+  66% {
+    transform: translate3d(-3px, 4px, 0);
+  }
+}
+
+/* Voice waveform bars */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Cursor click ripple */
+@keyframes click-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes skydive-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.animate-cloud-breathe {
+  animation: cloud-breathe 5.8s ease-in-out infinite;
+}
+
+.animate-cloud-listen {
+  animation: cloud-listen 2.2s ease-in-out infinite;
+}
+
+.animate-cloud-think {
+  animation: cloud-think 4.2s ease-in-out infinite;
+}
+
+.animate-cloud-active {
+  animation: cloud-active 1.8s ease-in-out infinite;
+}
+
+.animate-cloud-morph-a {
+  animation: cloud-morph-a 7.2s ease-in-out infinite;
+}
+
+.animate-cloud-morph-b {
+  animation: cloud-morph-b 6.4s ease-in-out infinite;
+}
+
+.animate-cloud-swirl-slow {
+  animation: cloud-swirl-slow 18s linear infinite;
+}
+
+.animate-cloud-swirl-fast {
+  animation: cloud-swirl-slow 6.5s linear infinite;
+}
+
+.animate-cloud-pulse {
+  animation: cloud-pulse-out 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-eq-bar {
+  animation: eq-bar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-click-ripple {
+  animation: click-ripple 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+.animate-caret {
+  animation: caret-blink 0.95s step-end infinite;
+}
+
+.animate-panel-in {
+  animation: panel-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+}
+
+.animate-skydive-shimmer {
+  animation: skydive-shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-breathe,
+  .animate-cloud-listen,
+  .animate-cloud-think,
+  .animate-cloud-active,
+  .animate-cloud-morph-a,
+  .animate-cloud-morph-b,
+  .animate-cloud-swirl-slow,
+  .animate-cloud-swirl-fast,
+  .animate-cloud-pulse,
+  .animate-eq-bar,
+  .animate-skydive-shimmer,
+  .card-float-anim {
+    animation: none !important;
+  }
+}
